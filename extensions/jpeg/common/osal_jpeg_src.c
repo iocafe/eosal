@@ -64,7 +64,7 @@ static void osal_jpeg_init_source(
 
 ****************************************************************************************************
 */
-static int osal_jpeg_fill_input_buffer(
+static boolean osal_jpeg_fill_input_buffer(
     j_decompress_ptr dp)
 {
     ERREXIT(dp, JERR_INPUT_EMPTY);

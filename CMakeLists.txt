@@ -45,6 +45,7 @@ if (DEFINED ESP_PLATFORM)
   list(APPEND requires "app_update")
   list(APPEND requires "esp_driver_gpio")
   list(APPEND requires "esp_driver_uart")
+  list(APPEND requires "esp_hal_wdt")
 
   list(APPEND requires "sock_utils")
 

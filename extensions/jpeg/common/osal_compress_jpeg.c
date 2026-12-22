@@ -188,7 +188,7 @@ osalStatus os_compress_JPEG(
         case OSAL_GRAYSCALE8:
             while (prm.next_scanline < prm.image_height)
             {
-                row_pointer[0] = (os_char*)(src + prm.next_scanline * (os_memsz)row_nbytes);
+                row_pointer[0] = /* (os_char*) */(src + prm.next_scanline * (os_memsz)row_nbytes);
                 jpeg_write_scanlines(&prm, row_pointer, 1);
             }
             break;
@@ -230,7 +230,7 @@ osalStatus os_compress_JPEG(
 
                 /* Compress scan line.
                  */
-                row_pointer[0] = (os_char*)b;
+                row_pointer[0] = /*(os_char*)*/b;
                 jpeg_write_scanlines(&prm, row_pointer, 1);
 
                 /* Advance to next scan line.
@@ -344,7 +344,7 @@ osalStatus os_compress_JPEG(
 
                 /* Compress scan line and move to next one.
                  */
-                row_pointer[0] = (os_char*)b;
+                row_pointer[0] = /* (os_char*)*/b;
                 jpeg_write_scanlines(&prm, row_pointer, 1);
                 scanline += row_nbytes;
             }

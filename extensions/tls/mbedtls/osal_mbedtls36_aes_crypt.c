@@ -15,7 +15,9 @@
 */
 #include "eosalx.h"
 #if OSAL_TLS_SUPPORT==OSAL_TLS_MBED_WRAPPER
-#include "mbedtls/aes.h"
+// #include "mbedtls/aes.h"
+// Needs to use #include "psa/crypto.h"
+
 
 /**
 ****************************************************************************************************
@@ -92,6 +94,7 @@ void osal_aes_crypt(
     const os_uchar key[OSAL_AES_KEY_SZ],
     osalAesOperation operation)
 {
+    /* 
     mbedtls_aes_context aes;
     unsigned char iv[16];
     os_uchar *tmp_data = OS_NULL;
@@ -146,6 +149,41 @@ void osal_aes_crypt(
     if (tmp_data) {
         os_free(tmp_data, tmp_data_sz);
     }
+        */
 }
 
 #endif
+
+/*
+PSA EXAMPLE
+#include "psa/crypto.h"
+
+void encrypt_aes_cbc(const uint8_t *key, size_t key_bits, 
+                     const uint8_t *iv, size_t iv_len,
+                     const uint8_t *input, size_t input_len, 
+                     uint8_t *output, size_t output_size) {
+    psa_crypto_init();
+
+    psa_key_id_t key_id = 0;
+    psa_key_attributes_t attributes = PSA_KEY_ATTRIBUTES_INIT;
+    psa_set_key_usage_flags(&attributes, PSA_KEY_USAGE_ENCRYPT);
+    psa_set_key_algorithm(&attributes, PSA_ALG_CBC_NO_PADDING);
+    psa_set_key_type(&attributes, PSA_KEY_TYPE_AES);
+    psa_set_key_bits(&attributes, key_bits);
+
+    psa_import_key(&attributes, key, key_bits / 8, &key_id);
+    psa_reset_key_attributes(&attributes);
+
+    psa_cipher_operation_t op = PSA_CIPHER_OPERATION_INIT;
+    size_t out_len = 0, total_len = 0;
+
+    psa_cipher_encrypt_setup(&op, key_id, PSA_ALG_CBC_NO_PADDING);
+    psa_cipher_set_iv(&op, iv, iv_len);
+    psa_cipher_update(&op, input, input_len, output, output_size, &out_len);
+    total_len += out_len;
+    psa_cipher_finish(&op, output + total_len, output_size - total_len, &out_len);
+
+    psa_destroy_key(key_id);
+}
+
+*/

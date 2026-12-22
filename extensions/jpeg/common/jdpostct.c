@@ -17,10 +17,8 @@
  */
 
 #define JPEG_INTERNALS
-#include "eosalx.h"
-#if OSAL_USE_JPEG_LIBRARY
-#include "extensions/jpeg/common/jinclude.h"
-#include "extensions/jpeg/common/jpeglib.h"
+#include "jinclude.h"
+#include "jpeglib.h"
 
 
 /* Private buffer controller object */
@@ -290,5 +288,3 @@ jinit_d_post_controller (j_decompress_ptr cinfo, boolean need_full_buffer)
     }
   }
 }
-
-#endif
