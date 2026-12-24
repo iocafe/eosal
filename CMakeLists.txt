@@ -6,7 +6,8 @@ set(E_PROJECT "eosal")
 
 # Select which TLS library, mbedtls or openssl to use for the OS.
 # For now, MbedTLS is the only supported TLS library, but we may add OpenSSL support later.
-set(E_TLSLIB "mbedtls")
+# This is used in source file search path to build the eosal 
+set(E_TLSLIB "mbedtls4")
 
 # Set build root environment variable E_ROOT
 include("${CMAKE_CURRENT_LIST_DIR}/osbuild/cmakedefs/eosal-root-path.txt")
@@ -20,8 +21,8 @@ if (DEFINED ESP_PLATFORM)
   file(GLOB BB_CM_SOURCES "${BACKBONE}/*/common/*.c")
   file(GLOB EX_CM_SOURCES "${EXTENSIONS}/*/common/*.c")
 
-  # List ESP32, mbedTLS and FreeRTOS specific source files. We do not need header files for now.
-  set(E_MTLIB "freertos")
+  # List ESP32, MbedTLS specific source files.
+  # set(E_MTLIB "freertos")
   file(GLOB BB_OS_SOURCES "${BACKBONE}/*/$ENV{E_OS}/*.c" "${BACKBONE}/*/$ENV{E_OS}/*.cpp" "${BACKBONE}/*/${E_MTLIB}/*.c" "${BACKBONE}/*/${E_MTLIB}/*.cpp")
   file(GLOB EX_OS_SOURCES "${EXTENSIONS}/*/$ENV{E_OS}/*.c" "${EXTENSIONS}/*/$ENV{E_OS}/*.cpp" "${EXTENSIONS}/*/${E_TLSLIB}/*.c" "${EXTENSIONS}/*/${E_TLSLIB}/*.cpp")
 

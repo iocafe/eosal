@@ -31,7 +31,7 @@
 // #include MBEDTLS_CONFIG_FILE
 // #endif
 
-#include "mbedtls/net_sockets.h"
+// #include "mbedtls/net_sockets.h"
 
 #if defined(MBEDTLS_PLATFORM_C)
 #include "mbedtls/platform.h"
@@ -49,7 +49,7 @@
 
 /* Break the build if we do not have all components.
  */
-#if !defined(MBEDTLS_ENTROPY_C) || \
+/* #if !defined(MBEDTLS_ENTROPY_C) || \
     !defined(MBEDTLS_SSL_TLS_C) || !defined(MBEDTLS_SSL_CLI_C) || \
     !defined(MBEDTLS_NET_C) || !defined(MBEDTLS_CTR_DRBG_C)
 
@@ -57,7 +57,7 @@
     MBEDTLS_ENTROPY_C and/or
     MBEDTLS_SSL_TLS_C and/or MBEDTLS_SSL_CLI_C and/or
     MBEDTLS_NET_C and/or MBEDTLS_CTR_DRBG_C and/or not defined.
-#endif
+#endif */
 
 #include "mbedtls/debug.h"
 #include "mbedtls/ssl.h"

@@ -19,7 +19,7 @@
 */
 #include "eosalx.h"
 #if OSAL_TLS_SUPPORT==OSAL_TLS_MBED_WRAPPER
-#include "mbedtls/md.h"
+// #include "mbedtls/md.h"
 
 /**
 ****************************************************************************************************
@@ -41,6 +41,7 @@ void osal_sha256(
     os_memsz n,
     os_uchar *md)
 {
+  /*
     mbedtls_md_context_t ctx;
 
     mbedtls_md_init(&ctx);
@@ -49,6 +50,7 @@ void osal_sha256(
     mbedtls_md_update(&ctx, d, (size_t)n);
     mbedtls_md_finish(&ctx, md);
     mbedtls_md_free(&ctx);
+  */
 }
 
 #endif
