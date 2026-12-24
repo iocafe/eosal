@@ -1,6 +1,8 @@
 # eosal-top-level-espidf-setup.txt - Included from project's top level CmakeLists.txt 
 # for ESP32 build. 18.3.2026/pekka
 
+# list(APPEND sdkconfig_defaults $ENV{IDF_PATH}/components/mbedtls/config/mbedtls_preset_default.conf)
+
 # Set minimal eosal application component directories.
 set(E_MINIMAL_COMPONENT_DIRS $ENV{E_ROOT}/eosal)
 list(APPEND E_MINIMAL_COMPONENT_DIRS $ENV{E_ROOT}/eosal/dependencies/esp32)

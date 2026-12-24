@@ -18,7 +18,6 @@ if (DEFINED ESP_PLATFORM)
   # Include ESP-IDFbuild stuff. This will call the project() command and start the build process.
   include($ENV{IDF_PATH}/tools/cmake/project.cmake)
  
-
   # Name the project.
   project(${E_PROJECT})
 

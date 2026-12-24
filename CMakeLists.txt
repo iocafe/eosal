@@ -33,8 +33,11 @@ if (DEFINED ESP_PLATFORM)
   list(APPEND srcs ${BB_OS_SOURCES})
   list(APPEND srcs ${EX_OS_SOURCES})
  
+  # Choose one preset: default, minimal, or bt
+ # list(APPEND sdkconfig_defaults $ENV{IDF_PATH}/components/mbedtls/config/mbedtls_preset_default.conf)
+
   # The eosal library depends on: 
-  set(requires, "mbedtls")
+  set(requires "mbedtls")
   list(APPEND requires "freertos")
   list(APPEND requires "spi_flash")
   list(APPEND requires "bootloader_support")
@@ -52,7 +55,6 @@ if (DEFINED ESP_PLATFORM)
 
   # Set include paths
   set(includes $ENV{E_ROOT}/eosal)
-  list(APPEND includes "$ENV{IDF_PATH}/components/mbedtls/mbedtls/include")
   
   # Register eosal as ESP-IDF component.
   idf_component_register(SRCS "${srcs}" 
