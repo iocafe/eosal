@@ -65,6 +65,7 @@
 // #include "mbedtls/ctr_drbg.h"
 #include "mbedtls/error.h"
 //#include "mbedtls/certs.h"
+#include "psa/crypto.h"
 
 #include <signal.h>
 
@@ -74,8 +75,8 @@ typedef struct osalTLS
 {
     /** Random number generator context.
      */
-    mbedtls_ctr_drbg_context ctr_drbg;
-    mbedtls_entropy_context entropy;
+    // mbedtls_ctr_drbg_context ctr_drbg;
+    // mbedtls_entropy_context entropy;
 
     /** Certificate authority certificate
      */

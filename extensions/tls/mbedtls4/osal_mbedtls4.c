@@ -245,7 +245,7 @@ static osalStream osal_mbedtls_open(
             ? " NO CERT CHAIN": "certificate chain loaded");
 
         mbedtls_ssl_conf_ca_chain(&so->conf, &t->cacert, NULL);
-        mbedtls_ssl_conf_rng(&so->conf, mbedtls_ctr_drbg_random, &t->ctr_drbg);
+        // NOT IN MBEDTLS4 mbedtls_ssl_conf_rng(&so->conf, mbedtls_ctr_drbg_random, &t->ctr_drbg);
         mbedtls_ssl_conf_dbg(&so->conf, osal_mbedtls_debug, stdout);
 
         ret = mbedtls_ssl_setup(&so->ssl, &so->conf);
@@ -477,7 +477,7 @@ static osalStream osal_mbedtls_accept(
         goto getout;
     }
 
-    mbedtls_ssl_conf_rng(&newso->conf, mbedtls_ctr_drbg_random, &t->ctr_drbg);
+    // NOT IN MBEDTLS 4: mbedtls_ssl_conf_rng(&newso->conf, mbedtls_ctr_drbg_random, &t->ctr_drbg);
     mbedtls_ssl_conf_dbg(&newso->conf, osal_mbedtls_debug, stdout);
 
     mbedtls_ssl_conf_ca_chain(&newso->conf, t->srvcert.next, NULL);
@@ -852,21 +852,17 @@ static void osal_mbedtls_init(
     osalSecurityConfig *prm)
 {
     const os_char *certs_dir;
-    const os_char personalization[] = "we could collect data from IO";
+    // const os_char personalization[] = "we could collect data from IO";
     osalStatus s;
-    int ret;
+    // int ret;
 
     osalTLS *t;
     t = osal_global->tls;
 
-    mbedtls_ctr_drbg_init(&t->ctr_drbg);
-    mbedtls_entropy_init(&t->entropy);
-    ret = mbedtls_ctr_drbg_seed(&t->ctr_drbg, mbedtls_entropy_func, &t->entropy,
-        (const os_uchar*)personalization, (size_t)os_strlen(personalization));
-    if (ret)
-    {
-        osal_debug_error_int("mbedtls_ctr_drbg_seed returned ", ret);
-    }
+    // NOT IN MBEDTLS 4: mbedtls_ctr_drbg_init(&t->ctr_drbg);
+    // NOT IN MBEDTLS 4: mbedtls_entropy_init(&t->entropy);
+    // NOT IN MBEDTLS 4: ret = mbedtls_ctr_drbg_seed(&t->ctr_drbg, mbedtls_entropy_func, &t->entropy, (const os_uchar*)personalization, (size_t)os_strlen(personalization));
+    // NOT IN MBEDTLS 4: if (ret)     {        osal_debug_error_int("mbedtls_ctr_drbg_seed returned ", ret);     }
 
     /* If we have no path to directory containing certificates and keys, set testing default.
      */
@@ -1001,7 +997,7 @@ static osalStatus osal_mbedtls_setup_cert_or_key(
     }
     else
     {
-        ret = mbedtls_pk_parse_key(pkey, (const unsigned char *)block, (size_t)block_sz, NULL /*pwd */, 0 /* pwdlen */, NULL, 0);
+        ret = mbedtls_pk_parse_key(pkey, (const unsigned char *)block, (size_t)block_sz, NULL /*pwd */, 0 /* pwdlen */);
     }
 
     if (s == OSAL_MEMORY_ALLOCATED)
@@ -1102,8 +1098,8 @@ static void osal_mbedtls_cleanup(void)
      */
     mbedtls_x509_crt_free(&t->cacert);
 
-    mbedtls_ctr_drbg_free(&t->ctr_drbg);
-    mbedtls_entropy_free(&t->entropy);
+    // NOT IN MBEDTLS 4: mbedtls_ctr_drbg_free(&t->ctr_drbg);
+    // NOT IN MBEDTLS 4: mbedtls_entropy_free(&t->entropy);
 }
 #endif
 

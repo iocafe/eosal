@@ -13,6 +13,9 @@ set(E_TLSLIB "mbedtls4")
 include("${CMAKE_CURRENT_LIST_DIR}/osbuild/cmakedefs/eosal-root-path.txt")
 
 if (DEFINED ESP_PLATFORM)
+  # Include common setting for most of builds.
+  include("$ENV{E_ROOT}/eosal/osbuild/cmakedefs/eosal-defs-espidf.txt")
+
   # Set path to source files.
   set(BACKBONE "$ENV{E_ROOT}/${E_PROJECT}/code")
   set(EXTENSIONS "$ENV{E_ROOT}/${E_PROJECT}/extensions")
@@ -22,7 +25,7 @@ if (DEFINED ESP_PLATFORM)
   file(GLOB EX_CM_SOURCES "${EXTENSIONS}/*/common/*.c")
 
   # List ESP32, MbedTLS specific source files.
-  # set(E_MTLIB "freertos")
+  set(E_MTLIB "freertos")
   file(GLOB BB_OS_SOURCES "${BACKBONE}/*/$ENV{E_OS}/*.c" "${BACKBONE}/*/$ENV{E_OS}/*.cpp" "${BACKBONE}/*/${E_MTLIB}/*.c" "${BACKBONE}/*/${E_MTLIB}/*.cpp")
   file(GLOB EX_OS_SOURCES "${EXTENSIONS}/*/$ENV{E_OS}/*.c" "${EXTENSIONS}/*/$ENV{E_OS}/*.cpp" "${EXTENSIONS}/*/${E_TLSLIB}/*.c" "${EXTENSIONS}/*/${E_TLSLIB}/*.cpp")
 
