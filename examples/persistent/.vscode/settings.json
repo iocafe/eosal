@@ -1,5 +1,5 @@
 {
-    "idf.currentSetup": "/home/iocafe/esp/v5.5/esp-idf",
+    "idf.currentSetup": "/home/iocafe/.espressif/v6.2-beta1/esp-idf",
     "cmake.buildDirectory": "${workspaceFolder}/build-pc",
     "idf.flashType": "UART",
     "idf.port": "/dev/ttyUSB0",

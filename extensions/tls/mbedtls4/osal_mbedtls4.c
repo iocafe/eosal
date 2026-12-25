@@ -973,7 +973,7 @@ static osalStatus osal_mbedtls_setup_cert_or_key(
             f_rng : The RNG function(e.g., mbedtls_ctr_drbg_random).
             p_rng : The RNG context(e.g., mbedtls_ctr_drbg_context).
             */
-            ret = mbedtls_pk_parse_keyfile(pkey, path, 0, 0, 0);
+            ret = mbedtls_pk_parse_keyfile(pkey, path, 0);
             if (!ret) return OSAL_SUCCESS;
 
         }
