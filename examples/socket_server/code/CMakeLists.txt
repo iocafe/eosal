@@ -5,7 +5,7 @@
 # This component CMakeLists.txt file lists source files and registers the component
 # to the ESP32 build system using idf_component_register.
 #
-cmake_minimum_required(VERSION 3.12)
+cmake_minimum_required(VERSION 3.22)
 
 # Project name.
 set(E_PROJECT "socket_server")

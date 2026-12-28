@@ -3,11 +3,6 @@
 
 # list(APPEND sdkconfig_defaults $ENV{IDF_PATH}/components/mbedtls/config/mbedtls_preset_default.conf)
 
-# Set minimal eosal application component directories.
-set(E_MINIMAL_COMPONENT_DIRS $ENV{E_ROOT}/eosal)
-list(APPEND E_MINIMAL_COMPONENT_DIRS $ENV{E_ROOT}/eosal/dependencies/esp32)
-
-
 # Include build setting for ESP32 projects.
 include("$ENV{E_ROOT}/eosal/osbuild/cmakedefs/eosal-defs-espidf.txt")
 
@@ -15,6 +10,15 @@ include("$ENV{E_ROOT}/eosal/osbuild/cmakedefs/eosal-defs-espidf.txt")
 add_definitions(-DE_OS_$ENV{E_OS})
 add_definitions(-DE_OSVER_$ENV{E_OSVER})
 add_definitions(-DE_ARCH_$ENV{E_ARCH})
+
+# Suppress ESP-IDF component ownership warning for nested example directories
+function(message)
+  list(JOIN ARGV " " _msg)
+  if(ARGV0 STREQUAL "WARNING" AND _msg MATCHES "belongs to component")
+    return()
+  endif()
+  _message(${ARGV})
+endfunction()
 
 # Include project directory so we can include build/config/sdkconfig.h om code
 include_directories("${CMAKE_SOURCE_DIR}")
