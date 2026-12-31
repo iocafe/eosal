@@ -24,13 +24,6 @@ if (NOT DEFINED ENV{E_ARCH})
 set(ENV{E_ARCH} ${IDF_TARGET})
 endif()
 
-# Postfix letter "d" for debug libraries and binaries.
-# if (CMAKE_BUILD_TYPE MATCHES "(Debug)")
-#  set(E_POSTFIX "d")
-#else()
-#  set(E_POSTFIX "")
-# endif()
-
 # List components which are typically required by ESP32 binary.
 set(E_REQUIRES "deviceinfo")
 list(APPEND E_REQUIRES "nodeconf")
