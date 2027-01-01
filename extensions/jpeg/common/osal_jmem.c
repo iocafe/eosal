@@ -14,7 +14,7 @@
   have lots of main memory (or virtual memory) if you want to process big images.
   Note that the max_memory_to_use option is ignored by this implementation.
 
-  Copyright 2020 Pekka Lehtikoski. This file is part of the eosal and shall only be used,
+  Copyright 2021 Pekka Lehtikoski. This file is part of the eosal and shall only be used,
   modified, and distributed under the terms of the project licensing. By continuing to use, modify,
   or distribute this file you indicate that you have read the license and understand and accept
   it fully.

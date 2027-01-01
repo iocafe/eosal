@@ -13,7 +13,7 @@
   Define OSAL_INTERRUPT_LIST_SUPPORT controls compiler's code generation for supporting interrupt
   lists. At this time interrupt lists are needed only for ESP32.
 
-  Copyright 2020 Pekka Lehtikoski. This file is part of the eosal and shall only be used, 
+  Copyright 2021 Pekka Lehtikoski. This file is part of the eosal and shall only be used, 
   modified, and distributed under the terms of the project licensing. By continuing to use, modify,
   or distribute this file you indicate that you have read the license and understand and accept 
   it fully.

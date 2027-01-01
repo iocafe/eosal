@@ -17,6 +17,7 @@ endif()
 
 # Compiler name, used as part of library and temporary folder name.
 if (NOT DEFINED ENV{E_COMPILER})
+# riscv32
 set(ENV{E_COMPILER} "xtensa")
 endif()
 

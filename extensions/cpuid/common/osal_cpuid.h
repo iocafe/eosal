@@ -28,7 +28,7 @@
   could guess the possible combinations and simply try them all. We may improve entropy later on
   by adding mother board serial number, NIC address, etc to this function.
 
-  Copyright 2020 Pekka Lehtikoski. This file is part of the eosal and shall only be used,
+  Copyright 2021 Pekka Lehtikoski. This file is part of the eosal and shall only be used,
   modified, and distributed under the terms of the project licensing. By continuing to use, modify,
   or distribute this file you indicate that you have read the license and understand and accept
   it fully.

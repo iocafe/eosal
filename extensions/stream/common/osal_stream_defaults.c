@@ -12,7 +12,7 @@
   implementations here can be used for to fill in those places in stream interface structure,
   or called from stream's own function to handle general part of the job.
 
-  Copyright 2020 Pekka Lehtikoski. This file is part of the eosal and shall only be used,
+  Copyright 2021 Pekka Lehtikoski. This file is part of the eosal and shall only be used,
   modified, and distributed under the terms of the project licensing. By continuing to use, modify,
   or distribute this file you indicate that you have read the license and understand and accept
   it fully.
