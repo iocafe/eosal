@@ -37,7 +37,6 @@ build
 .vscode
 
 # QtCreator
-
 *.autosave
 
 # QtCtreator Qml
@@ -47,6 +46,9 @@ build
 # QtCtreator CMake
 CMakeLists.txt.user*
 CMakeLists.txt.user
+
+# ESP-IDF
+managed_components
 
 # Binaries
 bin/linux/*
